@@ -245,6 +245,13 @@ p { text-wrap: pretty; }
 .tagline .word { opacity: 0.28; transition: opacity 600ms var(--ease); display: inline-block; white-space: pre; }
 .tagline .word.on { opacity: 1; }
 
+/* ===== Steps ===== */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-300); counter-reset: step; }
+.step { padding: var(--s-400) var(--s-300); border: 1px solid var(--line); border-radius: 16px; display: grid; gap: var(--s-100); align-content: start; }
+.step-num {
+  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 9999px;
+  background: var(--blue-600); color: var(--white); margin-bottom: var(--s-100);
+}
 
 /* ===== Security ===== */
 .security-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s-700); align-items: start; }
@@ -358,6 +365,7 @@ p { text-wrap: pretty; }
   .hero-grid, .split, .faq-wrap, .cta-grid, .security-grid { grid-template-columns: 1fr; gap: var(--s-600); }
   .pricing-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; gap: var(--s-500); }
   .service-grid, .review-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: 1fr; }
   .heading-1 { font-size: 3rem; }
   .heading-2 { font-size: 2.25rem; line-height: 1.2; }
 }
