@@ -89,6 +89,16 @@
 
   /* ----- Quote form validation ----- */
   const form = document.getElementById("quote-form");
+
+  // Pricing buttons note the chosen plan in the form
+  document.querySelectorAll("[data-plan]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const detail = form.elements.namedItem("detail");
+      const note = `สนใจแพ็กเกจ${btn.dataset.plan}`;
+      if (!detail.value.includes(note)) detail.value = detail.value ? `${note}\n${detail.value}` : `${note}\n`;
+      setTimeout(() => form.elements.namedItem("name").focus({ preventScroll: true }), 600);
+    });
+  });
   const success = form.querySelector(".form-success");
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const messages = {
